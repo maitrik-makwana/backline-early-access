@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Backline: see exactly what your client saw</title>
+<meta name="description" content="Client website feedback with a picture of what your client saw, filed as a ticket. No client account. Request early access.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#main"><span class="mark" aria-hidden="true">B</span>Backline</a>
+    <nav aria-label="Sections"><a href="#record">The record</a><a href="#board">Board</a><a href="#client">For clients</a></nav>
+    <a class="btn ink sm" href="#access">Get early access</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <h1>See exactly what your client saw.</h1>
+    <p class="lede">They click your website and type. You get the comment, a marked screenshot and the device, filed as a ticket.</p>
+    <form class="capsule" id="heroForm" novalidate>
+      <label class="sr" for="heroEmail">Work email</label>
+      <input id="heroEmail" type="email" autocomplete="email" placeholder="you@youragency.com" aria-describedby="heroErr">
+      <button class="btn ink" type="submit">Get early access <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="err" id="heroErr" role="alert"></p>
+  </div>
+
+  <div class="wrap">
+    <div class="app" id="app">
+      <div class="app-head">
+        <span class="mark sm" aria-hidden="true">B</span>
+        <div class="app-title"><b>Kiln Studio website</b><span>kilnstudio.example/shop</span></div>
+        <div class="seg" role="group" aria-label="Canvas mode">
+          <button type="button" data-mode="browse" aria-pressed="false">Browse</button>
+          <button type="button" data-mode="comment" aria-pressed="true">Comment</button>
+        </div>
+        <button type="button" class="replay" id="replay">Replay</button>
+      </div>
+
+      <div class="app-body">
+        <div class="canvas" id="canvas">
+          <div class="shop" id="shop">
+            <div class="s-nav"><b>Kiln Studio</b><span>Shop&emsp;Workshops&emsp;Visit</span></div>
+            <div class="s-hero">
+              <div>
+                <div class="s-h" data-el="Headline" tabindex="0">Stoneware, thrown by hand</div>
+                <div class="s-p" data-el="Intro text" tabindex="0">Small batches, fired in our own kiln.</div>
+                <div class="s-btn" data-el="Shop button" tabindex="0">Shop the autumn set</div>
+              </div>
+              <div class="s-art" data-el="Main photo" tabindex="0" aria-label="Three ceramic vases">
+                <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="g1" x1="0" x2="1"><stop stop-color="#2E5E52"/><stop offset=".45" stop-color="#5E9A86"/><stop offset="1" stop-color="#1F4239"/></linearGradient>
+                    <linearGradient id="g2" x1="0" x2="1"><stop stop-color="#D9CBB4"/><stop offset=".4" stop-color="#FBF3E4"/><stop offset="1" stop-color="#B6A68C"/></linearGradient>
+                    <linearGradient id="g3" x1="0" x2="1"><stop stop-color="#23201E"/><stop offset=".4" stop-color="#55504B"/><stop offset="1" stop-color="#141211"/></linearGradient>
+                  </defs>
+                  <rect width="320" height="240" fill="#D9774E"/>
+                  <circle cx="238" cy="64" r="46" fill="#F0A56F"/>
+                  <rect y="188" width="320" height="52" fill="#A9502F"/>
+                  <ellipse cx="94" cy="196" rx="58" ry="7" fill="#7D3A22"/>
+                  <ellipse cx="188" cy="204" rx="52" ry="7" fill="#7D3A22"/>
+                  <ellipse cx="262" cy="196" rx="38" ry="6" fill="#7D3A22"/>
+                  <path d="M76 58h36l-4 28c26 14 34 34 34 58 0 30-16 52-48 52s-48-22-48-52c0-24 8-44 34-58z" fill="url(#g1)"/>
+                  <path d="M156 128h64c10 14 14 26 14 40 0 24-18 36-46 36s-46-12-46-36c0-14 4-26 14-40z" fill="url(#g2)"/>
+                  <path d="M250 96h24v26c14 8 22 20 22 36 0 22-12 38-34 38s-34-16-34-38c0-16 8-28 22-36z" fill="url(#g3)"/>
+                  <path d="M94 60C86 34 70 26 56 20M94 60c4-24 18-36 38-44" stroke="#3F2418" stroke-width="3" fill="none"/>
+                </svg>
+              </div>
+            </div>
+            <div class="s-row">
+              <div data-el="Mug card" tabindex="0"><i style="background:#2E5E52"></i><b>Moss mug</b><span>$28</span></div>
+              <div data-el="Bowl card" tabindex="0"><i style="background:#C9B99C"></i><b>Oat bowl</b><span>$34</span></div>
+              <div data-el="Jug card" tabindex="0"><i style="background:#33302D"></i><b>Char jug</b><span>$62</span></div>
+            </div>
+          </div>
+          <div id="pins"></div>
+          <svg class="cursor" id="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 9-7 2-3 7z" fill="#0B0B0B" stroke="#fff" stroke-width="1.6"/></svg>
+          <form class="composer" id="composer" hidden>
+            <div class="c-head"><span class="av">PS</span><span>Priya</span><em id="cLoc">Headline</em><button type="button" id="cClose" aria-label="Cancel comment">×</button></div>
+            <div class="c-body">
+              <label class="sr" for="note">Comment</label>
+              <textarea id="note" maxlength="140" placeholder="What needs to change here?"></textarea>
+              <div class="c-foot"><span>Screenshot attached</span><button type="submit" class="btn ink sm">Post</button></div>
+            </div>
+          </form>
+        </div>
+
+        <aside class="panel" aria-label="Comments your team sees">
+          <div class="panel-head"><b>Comments</b><span id="count">1</span></div>
+          <ul id="list" aria-live="polite"></ul>
+        </aside>
+      </div>
+    </div>
+    <p class="hint">This is live. Click anything on the shop and leave a comment.</p>
+  </div>
+</div>
+
+<!-- RECORD -->
+<section class="record" id="record">
+  <div class="wrap">
+    <h2>Change the page. Their comment keeps its picture.</h2>
+    <p class="sub">Try it. Update the site on the left and watch what stays on the right.</p>
+    <div class="seg big" role="group" aria-label="Update the sample page">
+      <button type="button" data-v="0" aria-pressed="true">As your client saw it</button>
+      <button type="button" data-v="1" aria-pressed="false">You reword it</button>
+      <button type="button" data-v="2" aria-pressed="false">You remove the button</button>
+    </div>
+    <div class="pair">
+      <figure>
+        <figcaption>Your page today</figcaption>
+        <div class="page-card">
+          <div class="p-h" id="vH">Stoneware, thrown by hand</div>
+          <div class="p-line"></div><div class="p-line short"></div>
+          <div class="p-slot"><span class="p-btn" id="vB">Shop the autumn set<i class="pin" id="vPin">1</i></span></div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Attached to the comment</figcaption>
+        <div class="ticket-card">
+          <div class="shot-static">
+            <div class="p-h">Stoneware, thrown by hand</div>
+            <div class="p-line"></div><div class="p-line short"></div>
+            <div class="p-slot"><span class="p-btn">Shop the autumn set<i class="pin">1</i></span></div>
+          </div>
+          <p class="quote">“This button should say what's in the set.”</p>
+          <div class="chips"><span>BL-1</span><span>Safari, iPhone</span><span class="state" id="vState">Pinned to the button</span></div>
+        </div>
+      </figure>
+    </div>
+    <p class="note" id="vNote">The pin sits on the button your client clicked.</p>
+  </div>
+</section>
+
+<!-- BOARD -->
+<section class="board-sec" id="board">
+  <div class="wrap">
+    <h2>It lands as a ticket, not an email.</h2>
+    <p class="sub">Drag a card, or use its status menu.</p>
+    <div class="board" id="boardGrid"></div>
+    <div class="tools">
+      <span>Send it on to</span>
+      <b><img src="assets/slack.svg" alt="">Slack</b>
+      <b><img src="assets/clickup.svg" alt="">ClickUp</b>
+      <b><img src="assets/trello.svg" alt="">Trello</b>
+      <b>Jira</b><b>Asana</b>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM ONLY -->
+<section class="team-sec">
+  <div class="wrap two">
+    <div>
+      <h2>Disagree in private.</h2>
+      <p class="sub">Team notes sit on the same ticket. Your client never sees them.</p>
+      <label class="switch">
+        <input type="checkbox" id="asClient" role="switch">
+        <span class="track" aria-hidden="true"></span>
+        <span>View as your client</span>
+      </label>
+    </div>
+    <div class="thread" id="thread">
+      <div class="t-head"><span>BL-4 · Main photo</span><span class="dot">In progress</span></div>
+      <div class="msg"><span class="av">PS</span><p><b>Priya <em>Client</em></b>Can we use last year's photo instead?</p></div>
+      <div class="msg team"><span class="av dark">AR</span><p><b>Arjun <em>Team only</em></b>That file is tiny. It will look soft.</p></div>
+      <div class="msg team"><span class="av dark">MK</span><p><b>Meera <em>Team only</em></b>Let's offer a reshoot and quote it.</p></div>
+      <div class="msg"><span class="av dark">MK</span><p><b>Meera <em>Team</em></b>Last year's file is small for this space. Shall we shoot a new one?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENT SIDE -->
+<section class="client-sec" id="client">
+  <div class="wrap">
+    <h2>Your client needs a link and a name.</h2>
+    <p class="sub">No account. Type a name to see what they see.</p>
+    <div class="tiles">
+      <div class="tile gate">
+        <div class="gate-card">
+          <h3>Leave your feedback</h3>
+          <label for="gName">Your name</label>
+          <input id="gName" placeholder="Priya" maxlength="30" autocomplete="off">
+          <div class="who"><span class="av" id="gAv">PS</span><span id="gText">Priya is ready to comment</span></div>
+        </div>
+        <div class="modebar" aria-hidden="true"><span>Browse</span><span class="on">Comment</span></div>
+      </div>
+      <div class="tile files">
+        <div class="doc" aria-hidden="true">
+          <div class="d-band"></div><div class="d-l w80"></div><div class="d-l w60"></div>
+          <div class="d-grid"><i></i><i></i></div><div class="d-l w70"></div><div class="d-l w50"></div>
+          <span class="pin" style="left:62%;top:45%">2</span>
+        </div>
+        <h3>Images and PDFs, too</h3>
+        <p>Pin comments on a design or a document and collect approval.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section class="wrap faq">
+  <div>
+    <h2>Made by an agency that lost the thread.</h2>
+    <p class="sub">We build websites at Minute Creative. A staging update would go out and we could no longer tell what a client had meant.</p>
+  </div>
+  <div>
+    <details><summary>Is a screenshot always attached?</summary><p>It is on by default. Your client can switch it off or black out part of it, and some sites block capture. Backline tells you when there is none.</p></details>
+    <details><summary>Do I need to add code to the site?</summary><p>Not for most sites. A script and an optional browser extension cover the others.</p></details>
+    <details><summary>What if an element disappears?</summary><p>Backline marks the comment as needing attention. It does not guess a new spot.</p></details>
+    <details><summary>What will it cost?</summary><p>There will be a free plan and paid plans. People who comment through your link are never charged as seats.</p></details>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section class="access" id="access">
+  <div class="wrap two">
+    <div>
+      <h2>Bring your next review round.</h2>
+      <p class="sub">We invite teams in small batches. A few quick answers put you on the list.</p>
+    </div>
+    <div>
+      <form class="request" id="request" novalidate>
+        <div class="c-head"><span class="av" id="rAv">?</span><span>New request</span><em id="progress">0 of 3</em></div>
+        <div class="r-body">
+          <div class="sr" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+          <div class="field">
+            <input id="email" name="email" type="email" autocomplete="email" placeholder=" " aria-describedby="e-email">
+            <label for="email">Work email</label>
+            <span class="tick" aria-hidden="true">✓</span>
+          </div>
+          <p class="err" id="e-email" role="alert"></p>
+
+          <fieldset aria-describedby="e-role">
+            <legend>You are</legend>
+            <div class="pick four">
+              <label><input type="radio" name="role" value="Agency"><span>Agency</span></label>
+              <label><input type="radio" name="role" value="Freelancer"><span>Freelancer</span></label>
+              <label><input type="radio" name="role" value="In-house"><span>In-house</span></label>
+              <label><input type="radio" name="role" value="Other"><span>Other</span></label>
+            </div>
+          </fieldset>
+          <p class="err" id="e-role" role="alert"></p>
+
+          <fieldset>
+            <legend>Client projects a month <output id="projOut" for="projects">3 to 5</output></legend>
+            <input type="range" id="projects" min="0" max="3" step="1" value="1" aria-valuetext="3 to 5">
+            <input type="hidden" name="projects" id="projVal" value="3 to 5">
+            <div class="ticks" aria-hidden="true"><span>1–2</span><span>3–5</span><span>6–20</span><span>20+</span></div>
+          </fieldset>
+
+          <fieldset aria-describedby="e-today">
+            <legend>Feedback reaches you by</legend>
+            <div class="pick wrapchips">
+              <label><input type="checkbox" name="today" value="Email"><span>Email</span></label>
+              <label><input type="checkbox" name="today" value="WhatsApp"><span>WhatsApp</span></label>
+              <label><input type="checkbox" name="today" value="Calls"><span>Calls</span></label>
+              <label><input type="checkbox" name="today" value="Screenshots"><span>Screenshots</span></label>
+              <label><input type="checkbox" name="today" value="Another tool"><span>Another tool</span></label>
+            </div>
+          </fieldset>
+          <p class="err" id="e-today" role="alert"></p>
+
+          <button type="submit" class="btn ink block">Put me on the list</button>
+          <p class="err" id="sendErr" role="alert"></p>
+          <p class="fine">We use your answers to manage early access.</p>
+        </div>
+      </form>
+
+      <div class="sent" id="sent" hidden tabindex="-1">
+        <div class="chips"><span>Request</span><span class="state">Not started</span></div>
+        <h3 id="sentTitle">You're on the list</h3>
+        <p id="sentText">We will email you when your invite is ready.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Backline, made at Minute Creative</span>
+  <span><a href="https://backline-qa.vercel.app/privacy">Privacy</a><a href="https://backline-qa.vercel.app/support">Support</a></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
